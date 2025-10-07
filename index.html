@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score Update App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #ff416c, #ff4b2b);
+            color: #fff;
+            text-align: center;
+            padding: 50px;
+        }
+        
+        .scoreboard {
+            max-width: 500px;
+            margin: auto;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(38, 8, 211, 0.3);
+            box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        h1 {
+            margin-bottom: 20px;
+        }
+        
+        .team {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 12px;
+            background: oklab(36.799% 0.11668 0.05809 / 0.1);
+        }
+        
+        .team-name {
+            font-size: 20px;
+            font-weight: bold;
+        }
+        
+        .score {
+            font-size: 30px;
+            font-weight: bold;
+        }
+        
+        .buttons button {
+            padding: 10px 15px;
+            margin: 0 5px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            background: #109115;
+            color: rgb(255, 255, 255);
+            transition: 0.3s;
+        }
+        
+        .buttons button:hover {
+            background: #62e956;
+        }
+        
+        .reset {
+            margin-top: 30px;
+            padding: 10px 20px;
+            background: #a2ae14;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #fff;
+            font-size: 16px;
+        }
+        
+        .reset:hover {
+            background: #e68900;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="scoreboard">
+        <h1>🏆 Live Scoreboard</h1>
+
+        <div class="team">
+            <span class="team-name">Team A</span>
+            <span class="score" id="scoreA">0</span>
+            <div class="buttons">
+                <button onclick="increaseScore('A')">+1</button>
+                <button onclick="decreaseScore('A')">-1</button>
+            </div>
+        </div>
+
+        <div class="team">
+            <span class="team-name">Team B</span>
+            <span class="score" id="scoreB">0</span>
+            <div class="buttons">
+                <button onclick="increaseScore('B')">+1</button>
+                <button onclick="decreaseScore('B')">-1</button>
+            </div>
+        </div>
+
+        <button class="reset" onclick="resetScores()">🔄 Reset</button>
+    </div>
+
+    <script>
+        let scoreA = 0;
+        let scoreB = 0;
+
+        function increaseScore(team) {
+            if (team === 'A') {
+                scoreA++;
+                document.getElementById("scoreA").innerText = scoreA;
+            } else {
+                scoreB++;
+                document.getElementById("scoreB").innerText = scoreB;
+            }
+        }
+
+        function decreaseScore(team) {
+            if (team === 'A' && scoreA > 0) {
+                scoreA--;
+                document.getElementById("scoreA").innerText = scoreA;
+            } else if (team === 'B' && scoreB > 0) {
+                scoreB--;
+                document.getElementById("scoreB").innerText = scoreB;
+            }
+        }
+
+        function resetScores() {
+            scoreA = 0;
+            scoreB = 0;
+            document.getElementById("scoreA").innerText = scoreA;
+            document.getElementById("scoreB").innerText = scoreB;
+        }
+    </script>
+</body>
+
+</html>
